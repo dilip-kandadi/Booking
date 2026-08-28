@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.sql.Time;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Getter
@@ -22,10 +24,10 @@ public class User {
     private String password;
     @Enumerated(EnumType.STRING)
     private Role role;
-    private String organisation_Name;
-    private String service_Name;
-    private Time startTime;
-    private Time endTime;
+    private String organisationName;
+    private String serviceName;
+    private LocalTime startTime;
+    private LocalTime endTime;
 
 
 }

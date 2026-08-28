@@ -8,6 +8,7 @@ import lombok.Setter;
 import jakarta.persistence.Id;
 
 import java.sql.Time;
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -21,14 +22,14 @@ public class Appointment {
 
     @ManyToOne
     @JoinColumn(name = "provider_id")
-    private User provider;
+    private User providerId;
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
-    private User customer;
+    private User customerId;
 
-    Time startTime;
-    Time endTime;
+    LocalDateTime startTime;
+    LocalDateTime endTime;
     @Enumerated(EnumType.STRING)
     Status status;
 

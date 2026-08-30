@@ -21,12 +21,12 @@ public class Appointment {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "provider_id")
-    private User providerId;
+    @JoinColumn(name = "provider")
+    private User provider;
 
     @ManyToOne
-    @JoinColumn(name = "customer_id")
-    private User customerId;
+    @JoinColumn(name = "customer")
+    private User customer;
 
     LocalDateTime startTime;
     LocalDateTime endTime;

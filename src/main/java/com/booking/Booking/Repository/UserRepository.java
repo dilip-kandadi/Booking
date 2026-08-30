@@ -11,4 +11,6 @@ public interface UserRepository extends JpaRepository<User,Integer> {
     User findByEmail(String email);
 
     List<User> findByServiceNameContainingIgnoreCase(String service_Name);
+
+
 }

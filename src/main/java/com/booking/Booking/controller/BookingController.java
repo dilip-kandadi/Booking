@@ -1,6 +1,8 @@
 package com.booking.Booking.controller;
 
 
+import com.booking.Booking.entity.Appointment;
+import com.booking.Booking.entity.BookingRequest;
 import com.booking.Booking.entity.User;
 import com.booking.Booking.service.BookingService;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -49,6 +51,16 @@ public class BookingController {
 
         List<LocalTime> availableSlots = service.getAvailableSlots(providerId, date);
         return new ResponseEntity<>(availableSlots, HttpStatus.OK);
+    }
+
+    @PostMapping("/book")
+    public ResponseEntity<?> bookAppointment(@RequestBody BookingRequest request){
+        try{
+            Appointment appointment = service.bookAppointment(request);
+            return new ResponseEntity<>(appointment, HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
     }
 
 }

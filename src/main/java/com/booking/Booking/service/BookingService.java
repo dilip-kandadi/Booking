@@ -3,6 +3,7 @@ package com.booking.Booking.service;
 import com.booking.Booking.Repository.AppointmentRepository;
 import com.booking.Booking.Repository.UserRepository;
 import com.booking.Booking.entity.Appointment;
+import com.booking.Booking.entity.BookingRequest;
 import com.booking.Booking.entity.Status;
 import com.booking.Booking.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,5 +83,20 @@ public class BookingService {
         }
 
         return availableSlots;
+    }
+
+    public Appointment bookAppointment(BookingRequest request) {
+        User customer = userRepository.findById(request.getCustomerId())
+                .orElseThrow(() -> new RuntimeException("Customer not found with ID: " + request.getCustomerId()));
+
+        User provider = userRepository.findById(request.getProviderId())
+                .orElseThrow(() -> new RuntimeException("Provider not found with ID: " + request.getProviderId()));
+       Appointment appointment = new Appointment();
+       appointment.setCustomer(customer);
+       appointment.setProvider(provider);
+       appointment.setStartTime(request.getStartTime());
+       appointment.setEndTime(request.getStartTime().plusMinutes(30));
+       appointment.setStatus(Status.BOOKED);
+       return appointmentRepository.save(appointment);
     }
 }

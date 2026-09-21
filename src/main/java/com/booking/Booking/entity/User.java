@@ -28,6 +28,4 @@ public class User {
     private String serviceName;
     private LocalTime startTime;
     private LocalTime endTime;
-
-
 }

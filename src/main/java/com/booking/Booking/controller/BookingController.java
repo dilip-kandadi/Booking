@@ -15,6 +15,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 @RestController
+@CrossOrigin
 public class BookingController {
 
     private BookingService service;

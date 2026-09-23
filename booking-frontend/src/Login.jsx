@@ -5,9 +5,30 @@ function Login(){
     const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
 
-    const handleLogin = (e) =>{
+    const handleLogin = async(e) =>{
         e.preventDefault();
         console.log("Attempting to login with:", email, password);
+
+        try{
+            const response = await fetch("http://localhost:8080/login",{
+                method:'POST',
+                headers:{
+                    "Content-Type": "application/json",
+                },
+                body:JSON.stringify({email,password}),
+            });
+
+            if(response.ok){
+                const userData = await response.json();
+                console.log("Login successful! Backend returned:", userData);
+                alert("Login successful! Welcome " + userData.role);
+            }else{
+                console.error("Login failed with status:", response.status);
+                alert("Invalid email or password");
+            }
+        }catch(error){
+                console.error("Network error. Is Spring Boot running?", error);
+            }
     };
 
     return(

@@ -1,9 +1,12 @@
 import { useState } from "react";
-
+import { Link,useNavigate } from 'react-router-dom';
+import Dashboard from "./Dashboard";
 function Login(){
 
     const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
+
+    const navigate = useNavigate();
 
     const handleLogin = async(e) =>{
         e.preventDefault();
@@ -22,6 +25,7 @@ function Login(){
                 const userData = await response.json();
                 console.log("Login successful! Backend returned:", userData);
                 alert("Login successful! Welcome " + userData.role);
+                navigate('/Dashboard');
             }else{
                 console.error("Login failed with status:", response.status);
                 alert("Invalid email or password");
@@ -60,6 +64,10 @@ function Login(){
                 <button type="submit" style={{ padding: '10px 20px', cursor: 'pointer' }}>
                     Login
                 </button>
+
+                <div style={{ marginTop: '15px', textAlign: 'center' }}>
+                    <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
+                </div>
         </form>
        </div>
     )

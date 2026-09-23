@@ -1,4 +1,4 @@
-
+import { Link } from 'react-router-dom';
 import { useState } from 'react'
 
 function Signup() {
@@ -122,6 +122,10 @@ function Signup() {
           </div>
 
           <button type="submit">Sign Up</button>
+
+          <div style={{ marginTop: '15px', textAlign: 'center' }}>
+                    <p>Already have an account? <Link to="/login">Log in</Link></p>
+          </div>
       </form>
     </div>
   )

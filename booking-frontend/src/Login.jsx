@@ -24,8 +24,14 @@ function Login(){
             if(response.ok){
                 const userData = await response.json();
                 console.log("Login successful! Backend returned:", userData);
-                alert("Login successful! Welcome " + userData.role);
-                navigate('/Dashboard');
+               localStorage.setItem('user',JSON.stringify(userData));
+
+               if (userData.role === 'PROVIDER') {
+                    navigate('/provider-dashboard');
+                } else {
+                    navigate('/customer-dashboard');
+                }
+                
             }else{
                 console.error("Login failed with status:", response.status);
                 alert("Invalid email or password");

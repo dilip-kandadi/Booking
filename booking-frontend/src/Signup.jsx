@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link ,useNavigate} from 'react-router-dom';
 import { useState } from 'react'
 
 function Signup() {
@@ -10,6 +10,8 @@ function Signup() {
   const [serviceName, setServiceName] = useState('');
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
+
+  const navigate = useNavigate();
 
   const handleSignup =  async(event) => {
     event.preventDefault();
@@ -38,6 +40,7 @@ function Signup() {
         // Optional: clear the form boxes after success
         setEmail('');
         setPassword('');
+        navigate('/login');
     }else{
       alert("Error creating account.");
     }

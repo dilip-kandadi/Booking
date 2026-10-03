@@ -2,10 +2,7 @@ package com.booking.Booking.service;
 
 import com.booking.Booking.Repository.AppointmentRepository;
 import com.booking.Booking.Repository.UserRepository;
-import com.booking.Booking.entity.Appointment;
-import com.booking.Booking.entity.BookingRequest;
-import com.booking.Booking.entity.Status;
-import com.booking.Booking.entity.User;
+import com.booking.Booking.entity.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -98,5 +95,13 @@ public class BookingService {
        appointment.setEndTime(request.getStartTime().plusMinutes(30));
        appointment.setStatus(Status.BOOKED);
        return appointmentRepository.save(appointment);
+    }
+
+    public List<User> getAllProviders() {
+        return userRepository.findByRole(Role.PROVIDER);
+    }
+
+    public List<Appointment> getAppointmentsForProvider(Long providerId) {
+        return appointmentRepository.findByProvider_Id(providerId);
     }
 }

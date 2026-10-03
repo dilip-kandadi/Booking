@@ -17,4 +17,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment,Integer
             LocalDateTime endOfDay,
             Status status
     );
+
+    List<Appointment> findByProvider_Id(Long providerId);
 }

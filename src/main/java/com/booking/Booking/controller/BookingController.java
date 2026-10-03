@@ -64,4 +64,15 @@ public class BookingController {
         }
     }
 
+    @GetMapping("/providers")
+    public ResponseEntity<?> getAllProviders(){
+        List<User> list = service.getAllProviders();
+        return new ResponseEntity<>(list, HttpStatus.OK);
+    }
+
+    @GetMapping("/appointments/provider/{providerId}")
+    public ResponseEntity<List<Appointment>> getProviderAppointments(@PathVariable Long providerId) {
+        List<Appointment> appointments = service.getAppointmentsForProvider(providerId);
+        return new ResponseEntity<>(appointments, HttpStatus.OK);
+    }
 }

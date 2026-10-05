@@ -104,4 +104,6 @@ public class BookingService {
     public List<Appointment> getAppointmentsForProvider(Long providerId) {
         return appointmentRepository.findByProvider_Id(providerId);
     }
+
+
 }

@@ -29,11 +29,11 @@ function ProviderDashboard() {
 
 
     return (
-       <div style={{ padding: '20px' }}>
-            <h2>Provider Dashboard</h2>
-            <p>Welcome, {user?.organisationName || user?.email}!</p>
+       <div style={{ padding: '20px',}}>
+            <h2 style={{fontSize:'65px',textAlign:'center',marginBottom:'12px',marginTop:'12px'}}>Provider Dashboard</h2>
+            <p style={{textAlign:'center',fontSize:'20px',marginBottom:'50px'}}>Welcome, {user?.organisationName || user?.email}!</p>
             
-            <h3>Your Upcoming Appointments</h3>
+            <h3 style={{fontSize:'30px',marginBottom:'15px'}}>Your Upcoming Appointments</h3>
             
             {/* Conditional rendering: If array is empty, show a message. Otherwise, show the list. */}
             {appointments.length === 0 ? (
@@ -41,7 +41,7 @@ function ProviderDashboard() {
             ) : (
                 <ul>
                     {appointments.map((apt) => (
-                        <li key={apt.id} style={{ marginBottom: '10px' }}>
+                        <li key={apt.id} style={{ marginBottom: '10px'}}>
                             <strong>Appointment ID:</strong> {apt.id} <br/>
                             {/* We will update these fields based on your exact Appointment entity structure later */}
                             <strong>Status:</strong> {apt.status} 

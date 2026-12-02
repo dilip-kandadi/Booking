@@ -61,17 +61,17 @@ function CustomerDashboard() {
         }
     };
     return (
-       <div style={{ padding: '20px' }}>
-            <h2>Customer Dashboard</h2>
-            <p>Welcome back, {user?.email}!</p>
+       <div style={{ padding:'20px',width:'100%'}}>
+            <h2 style={{fontSize:'50px',marginBottom:'8px',marginTop:'8px',textAlign:'center'}}>Customer Dashboard</h2>
+            <p style={{textAlign:'center',marginTop:'8px'}}>Welcome back, {user?.email}!</p>
             
-            <h3>Available Services</h3>
+            <h3 style={{fontSize:'30px',textAlign:'center'}}>Available Services</h3>
 
             <ul>
                 {
                     providers.map((provider)=>(
                         <li key={provider.id} style={{ marginBottom: '10px' }}>
-                        <strong>{provider.organisationName || "Independent Provider"}</strong> 
+                        <strong style={{fontSize:'35px'}}>{provider.organisationName || "Independent Provider"}</strong> 
                         <br/>
                         Service: {provider.serviceName || "General"}
                         <br/>
